@@ -24,3 +24,22 @@ kind create cluster --name k8s-lab --config kind/kind-config.yaml
 - Service and ReplicaSet find Pods by labels.
 - Rolling update replaces Pods one by one, and `kubectl rollout undo` goes back.
 - PVC delete with `Retain` keeps the data.
+
+## Project: demo-shop (07-project)
+
+A small app that uses everything above in one namespace (`demo`): ConfigMap, Secret, PVC, Deployment (2 replicas) and a NodePort Service.
+
+### How to run
+
+kubectl apply -f 07-project/namespace.yaml
+kubectl apply -f 07-project/configmap.yaml
+kubectl create secret generic app-secret --from-literal=DB_PASSWORD=<your-password> -n demo
+kubectl apply -f 07-project/pvc.yaml
+kubectl apply -f 07-project/deployment.yaml
+kubectl apply -f 07-project/service.yaml
+
+### What I learned
+
+- A Secret created with `kubectl create` does not leave the password in `last-applied-configuration`, and its YAML never goes to Git.
+- Changing a ConfigMap does not change running Pods. A `rollout restart` is needed.
+- Data in a PVC survives a rollout restart, because it lives outside the Pod.
