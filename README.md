@@ -43,3 +43,20 @@ kubectl apply -f 07-project/service.yaml
 - A Secret created with `kubectl create` does not leave the password in `last-applied-configuration`, and its YAML never goes to Git.
 - Changing a ConfigMap does not change running Pods. A `rollout restart` is needed.
 - Data in a PVC survives a rollout restart, because it lives outside the Pod.
+## Ingress (08-ingress)
+
+Path-based and host-based routing to two small apps, on a separate Kind cluster (`ingress-lab`).
+
+### How to run
+
+kind create cluster --name ingress-lab --config 08-ingress/kind-ingress.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+kubectl apply -f 08-ingress/app1.yaml -f 08-ingress/app2.yaml
+kubectl apply -f 08-ingress/ingress.yaml
+curl http://localhost:8080/app1
+
+### Notes
+
+- Ingress needs a controller. ingress-nginx is retired, so this is for learning only. Gateway API is the newer way.
+- Kind needs `extraPortMappings` and the `ingress-ready=true` label for this to work on localhost.
+- The Ingress class name must match the controller (`nginx`), or no controller picks up the rule.
