@@ -60,3 +60,17 @@ curl http://localhost:8080/app1
 - Ingress needs a controller. ingress-nginx is retired, so this is for learning only. Gateway API is the newer way.
 - Kind needs `extraPortMappings` and the `ingress-ready=true` label for this to work on localhost.
 - The Ingress class name must match the controller (`nginx`), or no controller picks up the rule.
+## StatefulSet (09-statefulset)
+
+Three Pods with fixed names (`db-0`, `db-1`, `db-2`), each with its own PVC from `volumeClaimTemplates`, behind a headless Service.
+
+### How to run
+
+kubectl apply -f 09-statefulset/headless-svc.yaml
+kubectl apply -f 09-statefulset/statefulset.yaml
+
+### What I learned
+
+- Pods start one by one in order, and a deleted Pod comes back with the same name and the same data.
+- Deleting a StatefulSet does not delete its PVCs. Delete them separately.
+- A headless Service gives each Pod its own DNS name, like `db-1.db-svc`.

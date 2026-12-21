@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+spec:
+  selector:
+    matchLabels:
+      app: db
+  serviceName: db-svc
+  replicas: 3
+  template:
+    metadata:
+      labels:
+         app: db
+    spec:
+      containers:
+        - name: db
+          image: busybox
+          command: ["sh", "-c", "echo I am $(hostname) at $(date) >> /data/log.txt; sleep 3600"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: 
+          - ReadWriteOnce 
+        resources:
+          requests:
+            storage: 100Mi
+
