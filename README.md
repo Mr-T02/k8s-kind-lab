@@ -82,3 +82,15 @@ kubectl apply -f 10-taints/taint-demo.yaml
 - A taint is on the node, a toleration is on the Pod. A toleration only allows a Pod to land there, it does not force it.
 - NoSchedule blocks new Pods. NoExecute also removes running Pods.
 - Remove a taint with the same command and a `-` at the end.
+
+## HPA (11-autoscaling)
+
+Install metrics-server first. On Kind it needs the `--kubelet-insecure-tls` flag (local practice only).
+
+kubectl apply -f 11-autoscaling/hpa-app.yaml
+kubectl apply -f 11-autoscaling/hpa.yaml
+kubectl get hpa php-apache --watch
+
+- HPA needs `resources.requests.cpu` on the Pods, because utilization is measured against requests.
+- Scale-up is fast, scale-down waits about 5 minutes.
+- `maxReplicas` is a hard ceiling.
