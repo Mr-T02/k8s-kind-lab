@@ -74,3 +74,11 @@ kubectl apply -f 09-statefulset/statefulset.yaml
 - Pods start one by one in order, and a deleted Pod comes back with the same name and the same data.
 - Deleting a StatefulSet does not delete its PVCs. Delete them separately.
 - A headless Service gives each Pod its own DNS name, like `db-1.db-svc`.
+## Taints and tolerations (10-taints)
+
+kubectl taint nodes <node> dedicated=special:NoSchedule
+kubectl apply -f 10-taints/taint-demo.yaml
+
+- A taint is on the node, a toleration is on the Pod. A toleration only allows a Pod to land there, it does not force it.
+- NoSchedule blocks new Pods. NoExecute also removes running Pods.
+- Remove a taint with the same command and a `-` at the end.

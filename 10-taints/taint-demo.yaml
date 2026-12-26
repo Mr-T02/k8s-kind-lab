@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taint-demo
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: taint-demo
+  template:
+    metadata:
+      labels:
+        app: taint-demo
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.26
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: special
+          effect: NoSchedule
