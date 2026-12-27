@@ -94,3 +94,10 @@ kubectl get hpa php-apache --watch
 - HPA needs `resources.requests.cpu` on the Pods, because utilization is measured against requests.
 - Scale-up is fast, scale-down waits about 5 minutes.
 - `maxReplicas` is a hard ceiling.
+## DaemonSet (12-daemonset)
+
+kubectl apply -f 12-daemonset/daemonset.yaml
+
+- A DaemonSet runs one Pod on every node, and adds one when a new node joins.
+- There is no `replicas` field.
+- The control-plane node has a taint, so a toleration is needed to run there too.

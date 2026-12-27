@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: log-agent
+spec:
+  selector:
+    matchLabels:
+      app: log-agent
+  template:
+    metadata:
+       labels:
+         app: log-agent
+    spec:
+      containers:
+        - name: agent
+          image: busybox
+          command: ["sh","-c", "echo agent running on a node; sleep 3600"]
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+
