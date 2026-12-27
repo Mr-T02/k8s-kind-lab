@@ -17,6 +17,12 @@ kind create cluster --name k8s-lab --config kind/kind-config.yaml
 | 04-services | ClusterIP and headless Service |
 | 05-namespaces | Namespace |
 | 06-storage | PV, PVC, Retain policy |
+| 07-project | ConfigMap, Secret, PVC, Deployment, Service together |
+| 08-ingress | Ingress: path-based and host-based routing |
+| 09-statefulset | StatefulSet and headless Service |
+| 10-taints | Taints and tolerations |
+| 11-autoscaling | HPA with metrics-server |
+| 12-daemonset | DaemonSet |
 
 ## What I learned
 
