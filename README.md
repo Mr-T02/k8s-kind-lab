@@ -25,6 +25,7 @@ kind create cluster --name k8s-lab --config kind/kind-config.yaml
 | 12-daemonset | DaemonSet |
 | 13-jobs | Job, parallel Job, backoffLimit, CronJob |
 | 14-probes | Liveness and readiness probes |
+| 15-rbac | ServiceAccount, Role, RoleBinding | 
 ## What I learned
 
 - Pods without a manager do not come back after delete.
