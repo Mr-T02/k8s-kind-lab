@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fail-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: hello
+        image: busybox:latest
+        command: ["sh", "-c", "echo trying; exit 1"] 
+      restartPolicy: Never
+  backoffLimit: 3
